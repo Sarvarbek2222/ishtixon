@@ -1,0 +1,203 @@
+/* ==========================================================================
+   "Qishki tun" — yangi yil ko'rinishi. Barcha sahifalarga _I18nScripts orqali ulanadi.
+   Faqat ko'rinish: test mantiqi va belgilariga tegmaydi. Olib tashlash uchun — shu fayl ulanishini o'chirish kifoya.
+   ========================================================================== */
+
+html:root {
+    --wn-night: #071626;
+    --wn-night-2: #0c2238;
+    --wn-glass: rgba(18, 46, 72, .72);
+    --wn-line: rgba(168, 222, 255, .18);
+    --wn-line-strong: rgba(168, 222, 255, .36);
+    --wn-ice: #7fd8ff;
+    --wn-frost: #eaf6ff;
+    --wn-red: #e5484d;
+    --wn-gold: #ffd166;
+    --wn-pine: #1f8a5f;
+
+    /* kabinet / admin / login dizayn tizimi */
+    --ca-bg: #071626;
+    --ca-bg-2: #0a1d31;
+    --ca-surface: #0e2439;
+    --ca-surface-2: #132d46;
+    --ca-surface-3: #1a3956;
+    --ca-border: rgba(168, 222, 255, .14);
+    --ca-border-strong: rgba(168, 222, 255, .30);
+    --ca-text: #eaf6ff;
+    --ca-muted: #9fbbd2;
+    --ca-faint: #6f8ca6;
+    --ca-brand: #1d8fd6;
+    --ca-brand-2: #5ad1e8;
+    --ca-brand-soft: rgba(90, 209, 232, .14);
+    --ca-info: #7fd8ff;
+    --ca-radius: 20px;
+
+    /* admin panel va bosh sahifa o'zgaruvchilari */
+    --bg: #071626;
+    --surface: #0c2136;
+    --surface2: #132d46;
+    --border: rgba(168, 222, 255, .14);
+    --text: #eaf6ff;
+    --muted: #8fadc6;
+    --black: #071626;
+    --card-bg: #0e2439;
+    --red: #e5484d;
+    --red-dim: rgba(229, 72, 77, .14);
+}
+
+html {
+    background: radial-gradient(1200px 600px at 80% -10%, #1a4a6e 0%, transparent 60%),
+                radial-gradient(900px 500px at -10% 30%, #123b4d 0%, transparent 60%),
+                linear-gradient(180deg, #071626, #050f1c) fixed !important;
+    background-color: #071626 !important;
+}
+
+html body { background: transparent !important; color: var(--wn-frost); }
+
+/* ── Qor va gulchambar ── */
+.wn-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+.wn-snow.wn-front { z-index: 1500; opacity: .7; }
+
+.wn-garland { position: fixed; left: 0; right: 0; top: 0; height: 16px; display: flex; justify-content: space-between; padding: 0 6px;
+    pointer-events: none; z-index: 3000; overflow: hidden; }
+.wn-garland::before { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 1px; background: rgba(190, 225, 255, .28); }
+.wn-garland i { position: relative; width: 7px; height: 10px; margin-top: 2px; border-radius: 40% 40% 50% 50%; background: var(--c);
+    box-shadow: 0 0 8px 1px var(--c); animation: wn-blink 2.4s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes wn-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.wn-test .wn-garland i { animation: none; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .wn-garland i { animation: none; } }
+
+/* ── Kartalar: muzli shisha ── */
+html body .ca-card { background: linear-gradient(165deg, rgba(32, 72, 106, .66), rgba(12, 34, 56, .88)); border-color: var(--wn-line);
+    box-shadow: inset 0 1px 0 rgba(234, 246, 255, .10), 0 14px 34px rgba(0, 8, 20, .35); }
+html body .ca-h1 { letter-spacing: -.01em; }
+html body .ca-eyebrow { color: var(--wn-gold); }
+html body .ca-eyebrow::before { content: "❄ "; }
+html body .ca-btn-primary { background: linear-gradient(135deg, #c93540, #e5484d 55%, #f0696d); box-shadow: 0 8px 22px rgba(229, 72, 77, .32); }
+html body .ca-btn-primary:hover { box-shadow: 0 12px 30px rgba(229, 72, 77, .48); }
+html body .ca-bar { min-width: 56px; }
+
+html body .ca-sidebar, html body .adm-sidebar { background: linear-gradient(180deg, #0d2a44, #08192b) !important; border-right: 1px solid var(--wn-line); }
+html body .ca-topbar, html body .adm-topbar { background: rgba(8, 26, 44, .88) !important; border-bottom: 1px solid var(--wn-line); }
+html body .ca-nav-link { border-radius: 999px; }
+html body .ca-nav-link.active, html body .adm-link.active { background: linear-gradient(90deg, rgba(90, 209, 232, .22), rgba(90, 209, 232, .04)) !important; box-shadow: inset 3px 0 0 var(--wn-ice); }
+html body .adm-link { border-radius: 14px; }
+html body .adm-content { padding-left: max(24px, env(safe-area-inset-left)); padding-right: 24px; }
+@media (min-width: 992px) { html body .adm-content { padding-top: 24px; } }
+@media (max-width: 600px) { html body .adm-content { padding-left: 12px; padding-right: 12px; } }
+
+.adm-users-total { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; white-space: nowrap; text-decoration: none;
+    color: var(--wn-frost); background: rgba(255, 209, 102, .10); border: 1px solid rgba(255, 209, 102, .38); font-size: 13px; }
+.adm-users-total:hover { color: #fff; border-color: var(--wn-gold); }
+.adm-users-total b { font-size: 16px; color: var(--wn-gold); font-variant-numeric: tabular-nums; }
+@media (max-width: 768px) { .adm-users-label, html body .adm-status-dot, html body .adm-breadcrumb { display: none; } .adm-users-total { padding: 6px 10px; } }
+
+/* ── Haftalik guruhlar ── */
+.lg-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lg-col { border-radius: 16px; background: rgba(9, 28, 47, .7); border: 1px solid var(--wn-line); border-top: 3px solid; padding: 12px; min-width: 0; }
+.lg-col header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.lg-col header b { display: block; font-size: 14px; }
+.lg-col header small { display: block; font-size: 11.5px; color: var(--ca-muted); line-height: 1.35; }
+.lg-col-ico { font-size: 22px; }
+.lg-col-n { margin-left: auto; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: var(--ca-surface-3); }
+.lg-col-good { border-top-color: var(--ca-ok); }
+.lg-col-average { border-top-color: var(--wn-ice); }
+.lg-col-shame { border-top-color: var(--ca-bad); background: linear-gradient(180deg, rgba(229, 72, 77, .12), rgba(9, 28, 47, .7) 45%); }
+.lg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lg-list a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 10px; text-decoration: none; color: inherit; }
+.lg-list a[href]:hover { background: var(--ca-surface-3); color: inherit; }
+.lg-list li.me a { background: rgba(255, 209, 102, .14); box-shadow: inset 3px 0 0 var(--wn-gold); }
+.lg-av { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; background: var(--ca-surface-3); }
+.lg-who { min-width: 0; flex: 1; }
+.lg-who b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-who small { display: block; font-size: 11.5px; color: var(--ca-muted); }
+.lg-you { margin-left: 6px; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: var(--wn-gold); color: #1b1200; }
+.lg-showall { margin-top: 8px; width: 100%; }
+@media (max-width: 900px) { .lg-cols { grid-template-columns: 1fr; } }
+
+/* ── Bosh sahifa va eski navbar ── */
+html body .custom-nav, html body .home-only, html body .not-home { background-color: rgba(8, 26, 44, .92) !important; border-bottom: 1px solid var(--wn-line); }
+html body footer { background-color: rgba(6, 18, 32, .85); border-top-color: var(--wn-line); }
+html body .hero-bg-gradient { background: radial-gradient(ellipse at 75% 45%, rgba(90, 209, 232, .20), transparent 60%), radial-gradient(ellipse at 15% 90%, rgba(229, 72, 77, .16), transparent 55%); }
+html body .marquee-band { background: linear-gradient(90deg, #a92b36, #e5484d, #a92b36); }
+html body .course-card, html body .stat-block, html body .tip-card { background: linear-gradient(165deg, rgba(32, 72, 106, .6), rgba(12, 34, 56, .9)); border-color: var(--wn-line); border-radius: 18px; }
+html body .courses-section, html body .stats-section, html body .tips-section { background: transparent; }
+
+/* ── Login ── */
+html body.lg-body { background: transparent !important; }
+
+/* ==========================================================================
+   Test ishlash sahifalari (real, 20/40/80/100/200, marafon, bilet, mavzu, xatolar)
+   ========================================================================== */
+html body .ui-header.ui-testbar { background: rgba(8, 26, 44, .94); border-bottom: 1px solid var(--wn-line); }
+html body .ui-testbar-progress i { background: linear-gradient(90deg, var(--wn-ice), var(--wn-gold), var(--wn-red)); }
+
+html body .bilet-title { color: var(--wn-gold); }
+
+html body #questionBox { background: linear-gradient(165deg, rgba(36, 82, 120, .85), rgba(17, 48, 76, .92)); border: 1px solid var(--wn-line-strong);
+    border-radius: 18px; box-shadow: inset 0 3px 0 rgba(234, 246, 255, .55), 0 10px 26px rgba(0, 8, 20, .35); }
+html body #questionBox h3 { font-size: clamp(1.05rem, 2.2vw, 1.55rem); line-height: 1.45; }
+
+html body .option-row { gap: 0; margin-bottom: 10px; border-radius: 14px; overflow: hidden; border: 1px solid var(--wn-line); background: var(--wn-glass); }
+html body .option-row:not(.answered):hover { border-color: var(--wn-ice); }
+html body .option-row .option-btn { border: 0; border-radius: 0; background-color: #1b5d8a; min-height: 48px; }
+html body .option-row .option-text { border: 0; background-color: transparent; padding: 10px 14px; }
+html body .option-row:not(.answered):hover .option-text { background-color: rgba(127, 216, 255, .12); }
+html body .option-row.correct { border-color: #5ee0a0; }
+html body .option-row.correct .option-btn { background-color: #12714a !important; }
+html body .option-row.correct .option-text { background-color: #23a26b !important; color: #04150d !important; font-weight: 600; }
+html body .option-row.incorrect { border-color: #ff8a8e; }
+html body .option-row.incorrect .option-btn { background-color: #8f1f27 !important; }
+html body .option-row.incorrect .option-text { background-color: #d93a42 !important; color: #fff !important; }
+
+html body #questionImage { border-radius: 14px; }
+
+html body #questionNav button { border-radius: 10px !important; border: 1px solid var(--wn-line-strong) !important; background-color: #143452 !important; color: var(--wn-frost) !important; }
+html body #questionNav button:hover { background-color: #1d486e !important; }
+html body #questionNav button.btn-primary { background-color: var(--wn-frost) !important; color: #06233b !important; box-shadow: 0 0 0 2px var(--wn-ice) !important; font-weight: 800; }
+html body #questionNav button.btn-success { background-color: #23a26b !important; color: #04150d !important; }
+html body #questionNav button.btn-danger { background-color: #d93a42 !important; color: #fff !important; }
+
+html body .finish-btn, html body .exit-btn { border: 0; border-radius: 999px; font-weight: 700; }
+html body .finish-btn { background: linear-gradient(135deg, #17734d, #23a26b); }
+html body .finish-btn:hover { background: linear-gradient(135deg, #1d8a5d, #2bbd7e); }
+html body .exit-btn { background: rgba(229, 72, 77, .16); border: 1px solid rgba(229, 72, 77, .6); }
+html body .exit-btn:hover { background: rgba(229, 72, 77, .34); }
+
+html body #resultCard.card { background-color: #0e2a44; border: 1px solid var(--wn-line-strong); border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 8, 20, .6); }
+
+@media (max-width: 768px) {
+    html body .option-row { margin-bottom: 8px; }
+    html body .option-row .option-btn { min-width: 40px; }
+}
+html body .lg-brand { background: radial-gradient(120% 90% at 0% 0%, #17486b 0%, #0b2238 55%, #071626 100%); }
+html body .lg-blob.b1 { background: #5ad1e8; opacity: .22; }
+html body .lg-blob.b2 { background: #e5484d; opacity: .22; }
+html body .lg-blob.b3 { background: #ffd166; opacity: .10; }
+/* Login va kabinet pastidagi qor uyumi */
+html body .lg-brand::after, html body .ca-sidebar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42px; pointer-events: none; opacity: .16;
+    background: radial-gradient(60% 100% at 20% 100%, #eaf6ff 98%, transparent 100%), radial-gradient(55% 75% at 75% 100%, #cfeaff 98%, transparent 100%); }
+/* Telefonda savol raqamlari qatorga sig'ib, keyingi qatorga o'tadi (yon tomonga toshmaydi) */
+@media (max-width: 768px) {
+    html body #questionNav { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 4px; width: 100%; margin: 16px 0 0; }
+}
+
+/* Bosh sahifa tepasi: qishki osmon va pastda qor */
+html body .hero { background: linear-gradient(180deg, #0c2a45 0%, #08192c 70%, #0b2136 100%); }
+html body .hero-bg-grid { opacity: .35; }
+html body .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; pointer-events: none; opacity: .14;
+    background: radial-gradient(38% 100% at 18% 100%, #eaf6ff 98%, transparent 100%), radial-gradient(46% 70% at 55% 100%, #cfeaff 98%, transparent 100%), radial-gradient(34% 90% at 90% 100%, #eaf6ff 98%, transparent 100%); }
+html body .hero-stats, html body .hero-stats-inner { background-color: #0c2136; }
+html body .bilet-title { position: relative; z-index: 1; margin-bottom: 30px; }
+
+/* Mavzular ro'yxati */
+html body .tp-card { background: linear-gradient(165deg, rgba(32, 72, 106, .66), rgba(12, 34, 56, .9)); border: 1px solid var(--wn-line); border-radius: 18px; box-shadow: inset 0 2px 0 rgba(234, 246, 255, .22); }
+html body .tp-card:hover { border-color: var(--wn-ice); }
+html body .tp-card-count:not(.empty) { color: var(--wn-gold); background: rgba(255, 209, 102, .12); border-color: rgba(255, 209, 102, .35); }
+html body .tp-eyebrow, html body .tp-title span { color: var(--wn-ice); }
+@media (max-width: 768px) {
+    html.wn-test body .row { margin-left: 0; margin-right: 0; }
+    html.wn-test body .container { width: auto; }
+}
+/* Test sahifalarida keraksiz gorizontal surgich chiqmasin */
+html.wn-test, html.wn-test body { overflow-x: clip; }

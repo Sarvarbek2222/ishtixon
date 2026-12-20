@@ -1,0 +1,60 @@
+@model LeagueData
+@* Haftalik guruhlar: yaxshi / o'rtacha / sharmandalar doskasi. Admin Tahlil sahifasida va o'quvchi kabinetida *@
+@{
+    string Initials(string n) => string.Concat(n.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(x => char.ToUpperInvariant(x[0])));
+    var tiers = new[] { (League.Good, "🏆"), (League.Average, "📘"), (League.Shame, "😬") };
+    // O'quvchi ko'rganda: havolalar yo'q (boshqalarning tahlili ochilmaydi), o'zi belgilanadi
+    var isAdmin = User.IsInRole(Roles.SuperAdmin);
+    var me = ViewData["ViewerId"] as int?;
+    string? Href(int id) => isAdmin ? "/Analytics/Student/" + id : null;
+}
+@if (Model.Rows.Count > 0)
+{
+    <div class="ca-card ca-section lg-board">
+        <div class="lg-cols">
+            @foreach (var (tier, icon) in tiers)
+            {
+                var list = Model.Tier(tier);
+                var tk = "lg.tier_" + tier;
+                var hk = "lg.tierHint_" + tier;
+                <section class="lg-col lg-col-@tier">
+                    <header>
+                        <span class="lg-col-ico" aria-hidden="true">@icon</span>
+                        <div>
+                            <b data-i18n="@tk">@L[tk]</b>
+                            <small data-i18n="@hk">@L[hk]</small>
+                        </div>
+                        <span class="lg-col-n">@list.Count</span>
+                    </header>
+                    @if (list.Count == 0)
+                    {
+                        <p class="ca-muted ca-small" data-i18n="lg.none">@L["lg.none"]</p>
+                    }
+                    <ol class="lg-list">
+                        @for (int i = 0; i < list.Count; i++)
+                        {
+                            var r = list[i];
+                            var why = "lg.why_" + r.Reason;
+                            var folded = i >= 8 && r.UserId != me;
+                            <li class="@(folded ? "lg-more" : "") @(r.UserId == me ? "me" : "")" hidden="@folded">
+                                <a href="@Href(r.UserId)">
+                                    <span class="lg-av">@Initials(r.Name)</span>
+                                    <span class="lg-who">
+                                        <b>@r.Name@if (r.UserId == me) {<span class="lg-you" data-i18n="lg.you">@L["lg.you"]</span>}</b>
+                                        <small data-i18n="@why" data-i18n-args='{"n":@r.Week,"t":@r.Target,"p":@r.WeekAccuracy}'>@L.F(why, ("n", r.Week), ("t", r.Target), ("p", r.WeekAccuracy))</small>
+                                    </span>
+                                </a>
+                            </li>
+                        }
+                    </ol>
+                    @if (list.Count > 8)
+                    {
+                        <button type="button" class="ca-btn ca-btn-ghost ca-btn-sm lg-showall" onclick="this.previousElementSibling.querySelectorAll('.lg-more').forEach(function(x){x.hidden=false});this.remove();">
+                            <span data-i18n="lg.showAll" data-i18n-args='{"n":@list.Count}'>@L.F("lg.showAll", ("n", list.Count))</span>
+                        </button>
+                    }
+                </section>
+            }
+        </div>
+    </div>
+}
